@@ -170,7 +170,7 @@ Large values of these differences indicate rapid brightness changes, which often
 At the image border, the implementation uses the available one-sided difference. If $F_{\mathrm{edge}}(I,T)$ is the mean squared difference across both signed components of edge maps $\Phi(I)$ and $\Phi(T)$, the combined score is
 
 $$
-F_{\mathrm{edge\text{-}aware}}(I,T)
+F_{\mathrm{EA}}(I,T)
 =
 0.65\,F_{\mathrm{RGB}}(I,T)
 +
@@ -200,7 +200,7 @@ Block averaging acts as a simple low-pass filter: fine detail is suppressed, whi
 If $F_{\mathrm{low}}(I,T)$ is the mean squared RGB error after downsampling, the combined score is
 
 $$
-F_{\mathrm{multi\text{-}scale}}(I,T)
+F_{\mathrm{MS}}(I,T)
 =
 0.60\,F_{\mathrm{RGB}}(I,T)
 +
@@ -290,12 +290,12 @@ For a continuous field $\theta$, mutation has the form
 $$
 \theta' =
 \begin{cases}
-\operatorname{reflect}(\theta + \Delta), & \text{with probability } p_m, \\
+\Pi(\theta + \Delta), & \text{with probability } p_m, \\
 \theta, & \text{with probability } 1 - p_m,
 \end{cases}
 $$
 
-where $\Delta$ is a small random perturbation and reflection folds values back into the allowed range. Reflection avoids accumulating mutated values at a clipped boundary.
+where $\Delta$ is a small random perturbation and $\Pi$ reflects the result back into the allowed range. Reflection avoids accumulating mutated values at a clipped boundary.
 
 Discrete fields, such as shape type and polygon side count, can be resampled. Occasionally, an entire gene is replaced by a newly generated random shape.
 
